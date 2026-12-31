@@ -1,0 +1,21 @@
+{
+  "from": "Samir",
+  "to": "[HER_NAME]",
+  "year": "2027",
+  "letter": [
+    "I wanted to be the first to wish you a happy New Year. So I made you a little place where midnight can last as long as we want.",
+    "If we were in that boat right now, I’d probably miss half the fireworks watching you look up."
+  ],
+  "promises": [
+    { "title": "On ordinary days", "text": "I’ll still ask how your day went, even when the answer is a ten-minute voice note. Especially then." },
+    { "title": "On the hard ones", "text": "I’ll ask if you want advice or just someone to listen. And I’ll stay for the answer." },
+    { "title": "On days like this", "text": "I’ll put my phone away for a while. I want to remember your face when the sky lights up." }
+  ],
+  "memories": [
+    { "image": "", "caption": "The first of many", "alt": "Photo 1" },
+    { "image": "", "caption": "My favourite smile", "alt": "Photo 2" },
+    { "image": "", "caption": "Just the two of us", "alt": "Photo 3" },
+    { "image": "", "caption": "More of this, please", "alt": "Photo 4" }
+  ],
+  "finale": "Of all the things I could wish for, my favourite is another year with you."
+}
