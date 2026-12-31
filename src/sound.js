@@ -1,6 +1,10 @@
-// User-initiated foley only. One filtered noise buffer drives lake wash,
+// Music and foley start on a user gesture. One filtered noise buffer drives lake wash,
 // paper rustles and distant firework reports. No microphone or remote files.
 export function soundscape() {
+  const music = new Audio('./midnight.mp3')
+  music.preload = 'none'
+  music.loop = true
+  music.volume = 0.72
   let ac,
     noise,
     bus,
@@ -52,11 +56,24 @@ export function soundscape() {
     }
   }
   return {
+    visible(visible) {
+      if (!enabled) return
+      if (visible) {
+        music.play().catch(() => {})
+        ac?.resume()
+      } else {
+        music.pause()
+        ac?.suspend()
+      }
+    },
     toggle() {
       if (!ac) start()
       enabled = !enabled
-      ac.resume()
-      bus.gain.setTargetAtTime(enabled ? 0.86 : 0, ac.currentTime, 0.09)
+      if (enabled) {
+        ac.resume()
+        music.play().catch(() => {})
+      } else music.pause()
+      bus.gain.setTargetAtTime(enabled ? 0.54 : 0, ac.currentTime, 0.09)
       return enabled
     },
     paper() {
@@ -72,6 +89,7 @@ export function soundscape() {
       for (let j = 0; j < 14; j++) layer('highpass', 3300, 1, 0.018, 0.064, 0.37 + Math.random() * 0.71)
     },
     close() {
+      music.pause()
       ac?.close()
     },
   }

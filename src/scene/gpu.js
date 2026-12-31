@@ -193,7 +193,7 @@ function fireworks(scene, small) {
           u.age.value = t - b.userData.start
           u.aspect.value = a
           u.scale.value = k
-          b.visible = u.age.value < 2.3
+          b.visible = u.age.value >= 0 && u.age.value < 2.3
         }
     },
   }
@@ -226,13 +226,13 @@ export function startGPU(canvas, ctx) {
       renderer.setSize(w, h, false)
       lastShadow = -1
     },
-    draw(t, wind, lift) {
-      lamps.update(t, cam.aspect, wind, lift, canvas.height / 860)
+    draw(t, wind, lift, q = 0) {
+      lamps.update(t, cam.aspect, wind, lift, canvas.height / 860, q)
       fog(t, cam.aspect)
       const k = canvas.height / 860
       motes(t, k)
       fireworksFX.update(t, cam.aspect, Math.max(k, 0.75))
-      if (t - lastShadow > 0.16) {
+      if (t < lastShadow || t - lastShadow > 0.16) {
         renderer.shadowMap.needsUpdate = true
         lastShadow = t
       }

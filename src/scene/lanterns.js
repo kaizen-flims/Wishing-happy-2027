@@ -1,3 +1,4 @@
+import { lampPose } from '../story/camera.js'
 import * as T from 'three'
 import { random, noiseField, layout } from './math.js'
 
@@ -256,18 +257,18 @@ export function makeLanterns(scene) {
     )
     return [x, y]
   }
-  function update(t, ratio, wind, lift, pixelScale) {
+  function update(t, ratio, wind, lift, pixelScale, q = 0) {
     if (aspect !== ratio) {
       aspect = ratio
       positions = layout(aspect)
     }
     models.forEach((obj, i) => {
-      const pos = positions[i]
+      const pos = lampPose(positions[i], i, t, q, aspect)
       const [x, y] = move(obj, pos, i, t, wind, lift * (i % 3 === 0 ? 1 : 0.72))
       lights[i].set(x, 1 - y - pos[2] * 0.29, pos[2])
     })
     remote.forEach((p, i) => {
-      move(tmp, p, i, t, wind, 0.009 * Math.sin(t * 0.5 + i))
+      move(tmp, p, i, t, wind, 0.043 * Math.sin(t * 0.7 + i))
       tmp.updateMatrix()
       distant.setMatrixAt(i, tmp.matrix)
       pins.setXYZ(i, tmp.position.x, tmp.position.y, tmp.position.z)

@@ -1,3 +1,4 @@
+import { lampPose } from '../story/camera.js'
 import { random, layout, noiseField } from './math.js'
 import { glow } from './landscape.js'
 
@@ -5,8 +6,9 @@ import { glow } from './landscape.js'
 export function makeShade() {
   const cv = document.createElement('canvas'),
     c = cv.getContext('2d')
-  cv.width = 460
-  cv.height = 500
+  cv.width = 1380
+  cv.height = 1500
+  c.scale(3, 3)
   c.translate(230, 250)
   const rng = random(741),
     n = noiseField(333)
@@ -68,6 +70,10 @@ export function fallback(canvas) {
   const c = canvas.getContext('2d'),
     r = random(342)
   const sprite = makeShade()
+  const mini = document.createElement('canvas')
+  mini.width = 184
+  mini.height = 200
+  mini.getContext('2d').drawImage(sprite, 0, 0, 184, 200)
   const mote = document.createElement('canvas')
   mote.width = mote.height = 24
   glow(mote.getContext('2d'), 12, 12, 12, 12, '#ffb361')
@@ -82,22 +88,24 @@ export function fallback(canvas) {
     ]
   })
   const dust = Array.from({ length: 165 }, () => [r(), r(), r()])
-  let bursts = []
+
   return {
     size(w, h) {
       canvas.width = w
       canvas.height = h
     },
-    draw(t, wind, lift) {
+    draw(t, wind, lift, q = 0) {
       const W = canvas.width,
         H = canvas.height
       c.clearRect(0, 0, W, H)
-      ;[...layout(W / H), ...remote].forEach(([u, v, h, roll, d], i) => {
+      ;[...layout(W / H), ...remote].forEach((point, i) => {
+        const [u, v, h, roll, d] = i < 8 ? lampPose(point, i, t, q, W / H) : point
         const x = u * W + H * (0.009 * Math.sin(i * 81 + t * 0.34) + (wind.x * 0.078) / d)
         const y =
           H *
           (v +
-            0.011 * Math.sin(i * 61 + t * 0.42) +
+            0.011 * Math.sin(i * 61 + t * 0.42) -
+            (i >= 8 ? 0.043 * Math.sin(t * 0.7 + i) : 0) +
             (wind.y * 0.05) / d -
             (i < 8 ? lift * (i % 3 === 0 ? 1 : 0.72) : 0))
         const k = (h * H) / 164
@@ -105,7 +113,7 @@ export function fallback(canvas) {
         c.translate(x, y)
         c.rotate(-roll + 0.04 * Math.sin(i + t * 0.6))
         c.scale(k, k)
-        c.drawImage(sprite, -230, -250)
+        c.drawImage(i === 0 && q > 3.6 && q < 8.8 ? sprite : mini, -230, -250, 460, 500)
         c.restore()
       })
       c.globalCompositeOperation = 'lighter'
@@ -115,33 +123,8 @@ export function fallback(canvas) {
         const sz = ((s * 8 + 1) * H) / 850
         c.drawImage(mote, x * W + Math.sin(s * 24 + t) * 7, H * (1 - ((y + t * 0.008) % 1)), sz, sz)
       }
-      bursts = bursts.filter((b) => t - b.t < 2.2)
-      for (const b of bursts) {
-        const age = t - b.t
-        c.lineWidth = H * 0.002
-        c.strokeStyle = b.color
-        for (const [vx, vy, lifetime] of b.shot) {
-          c.globalAlpha = Math.max(0, 1 - (age / lifetime) ** 2)
-          c.beginPath()
-          for (let j = 0; j < 5; j++) {
-            const at = Math.max(0, age - j * 0.035),
-              dist = H * b.radius * (1 - Math.exp(-at * 2.7))
-            c.lineTo(b.x * W + vx * dist, b.y * H + vy * dist + H * 0.067 * at ** 2)
-          }
-          c.stroke()
-        }
-      }
-      c.globalAlpha = 1
       c.globalCompositeOperation = 'source-over'
-    },
-    shoot(x, y, color, radius, t) {
-      const shot = Array.from({ length: 118 }, (_, i) => {
-        const a = i * 2.39996,
-          v = Math.sqrt(r())
-        return [Math.sin(a) * v, Math.cos(a) * v, 0.75 + r() * 1.4]
-      })
-      if (bursts.length === 6) bursts.shift()
-      bursts.push({ x, y, color, radius, t, shot })
+      c.globalAlpha = 1
     },
     dispose() {},
   }

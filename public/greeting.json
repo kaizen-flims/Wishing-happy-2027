@@ -1,21 +1,24 @@
 {
   "from": "Samir",
-  "to": "[HER_NAME]",
+  "to": "Dishaaa 🫶🏻❤️",
   "year": "2027",
+  "salutation": "Happy New Year babyyyy 🥳🎆✨🤍",
   "letter": [
-    "I wanted to be the first to wish you a happy New Year. So I made you a little place where midnight can last as long as we want.",
-    "If we were in that boat right now, I’d probably miss half the fireworks watching you look up."
+    "14 months of togetherness completedddd 🥹💫 and honestly, these 14 months have given me so many beautiful memories, so much laughter, and so many special moments that I'll always cherish 🌸✨ Thank you for being such an important part of my life and for making every normal day feel a little more special 🫶",
+    "As this new year begins, I just wish for more happiness, more success, good health, and lots of beautiful moments for us 🎉🥂 May we keep celebrating together like this, creating more memories, laughing more, and supporting each other in everything 🤍💫"
   ],
+  "wishes": ["More happiness in the little things", "Every success you’ve worked for", "Good health for both of us"],
   "promises": [
-    { "title": "On ordinary days", "text": "I’ll still ask how your day went, even when the answer is a ten-minute voice note. Especially then." },
-    { "title": "On the hard ones", "text": "I’ll ask if you want advice or just someone to listen. And I’ll stay for the answer." },
-    { "title": "On days like this", "text": "I’ll put my phone away for a while. I want to remember your face when the sky lights up." }
+    { "title": "On ordinary days", "text": "I’ll keep finding little reasons to make you laugh." },
+    { "title": "On the hard ones", "text": "I’ll listen before I try to fix anything." },
+    { "title": "On days like this", "text": "I’ll put my phone away and watch the sky with you." }
   ],
+  "toast": "Here’s to 14 months of us, and a whole new year together.",
   "memories": [
-    { "image": "", "caption": "The first of many", "alt": "Photo 1" },
-    { "image": "", "caption": "My favourite smile", "alt": "Photo 2" },
-    { "image": "", "caption": "Just the two of us", "alt": "Photo 3" },
-    { "image": "", "caption": "More of this, please", "alt": "Photo 4" }
+    { "image": "photos/together.webp", "caption": "Just the two of us", "alt": "Samir and Dishaaa in matching floral and peach outfits" },
+    { "image": "photos/night.webp", "caption": "My favourite smile", "alt": "Together by a motorcycle under the evening lights" },
+    { "image": "photos/flowers.webp", "caption": "All dressed up", "alt": "Samir and Dishaaa surrounded by flowers and gold drapes" },
+    { "image": "photos/hug.webp", "caption": "My favourite place", "alt": "A close hug outdoors on the grass" }
   ],
-  "finale": "Of all the things I could wish for, my favourite is another year with you."
+  "finale": "More years, more memories, and more reasons to smile to goo ✨🎆"
 }

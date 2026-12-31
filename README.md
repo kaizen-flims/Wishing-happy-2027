@@ -1,17 +1,16 @@
 # A Night to Remember
 
-A five-chapter New Year greeting from Samir. Start at the moonlit lake, open a letter, read the three lanterns, swipe through the prints and set off fireworks. Tap the stars at the bottom to revisit a chapter. The left and right keys change chapters and Home returns to the opening.
+A scroll-controlled New Year greeting from Samir. Fireworks launch over the lake as the year appears. A heart lantern rises, a letter opens, and each rocket carries one wish. Three promises, a hot chocolate toast and a stack of prints lead back to the boat for midnight.
 
-## Personalize
+Scroll in either direction or tap **Scroll down slowly** for the next scene. The left and right arrow keys move between scenes. Tap the sky for extra fireworks. **From Samir** and **Replay** take you back to the beginning. The speaker turns on an original instrumental and sound effects.
 
-Edit [public/greeting.json](public/greeting.json). The current recipient is `[HER_NAME]`, the four photo slots are grey and the writing is sample copy for Samir to review. The page reads this file at runtime. An already built copy has the same file in `dist/greeting.json`.
+## Message and photographs
 
-- Set `from`, `to`, `year`, the paragraphs in `letter` and the last line in `finale`.
-- Each of the three lanterns has a title and a short promise.
-- Add or remove memories as needed. Keep at least one. Each print takes a caption, descriptive alt text and an image path. Empty or unavailable images fall back to grey.
-- For a private personalized build, put the approved photos in `public/photos/` and set paths such as `photos/lake.webp`. Square or centrally framed photos work best.
+[public/greeting.json](public/greeting.json) contains the names, the greeting, the two paragraphs, Samir’s closing line and the four photo captions. The page loads it at runtime. The two paper sheets have independent scroll positions so the reader can stop on either page. The original message spelling and emojis are intentional.
 
-**This source repo is public.** Keep private photos and personal writing out of public Git history. For a private delivery, change the files in a local copy or directly in the built folder and use hosting with access controls. A hidden URL and a robots tag do not protect personal content.
+Use the two entries in `letter` for the body paragraphs. The first page uses `salutation` and the second page uses `to`, `finale` and `from`. Each of the three rockets gets a wish, each promise has a title and text, and each memory takes a photo, caption and alt text. The prints use a centred square crop.
+
+**This source repository is public.** The personal message and the photos in `public/photos/` are publicly visible. Take care when adding further personal information.
 
 ## Run and build
 
@@ -25,13 +24,13 @@ npm run build
 npm run preview
 ```
 
-Serve the contents of `dist/` on a static host. Relative paths work in a project subdirectory. Open the page over HTTP so the JSON request can load. No backend, API keys or third-party runtime services are needed.
+For a Pages build, set the build command to `npm run build` and the output directory to `dist`. Serve the contents of `dist/` on a static host. Relative paths work in a project subdirectory. Open the page over HTTP so the JSON request can load. The site needs no backend or API keys.
 
-## Rendering notes
+## Rendering
 
-- The sky, terrain, pine trees, windows, boat and reflected landscape are generated at the current aspect ratio. Local slope and elevation control the ridgeline shading. Wave displacement breaks up the lake reflection.
-- Three.js builds the near lanterns from a displaced paper mesh, rim geometry and a generated fibre texture. Rough PBR surfaces use a procedurally created HDR panorama, filtered environment lighting and directional shadow mapping.
-- The small lanterns use GPU instancing. A short ray march through each lantern’s local mist volume adds scattered light. GPU points animate the airborne sparks and fireworks. The lake gets a separate animated reflection pass.
-- The Canvas 2D scene appears first, stays available without WebGL2 and takes over on context loss. The 3D layer adapts resolution independently. Reduced motion suppresses continuous motion and bursts.
-- The waveform toggles synthesized lake wash, paper rustles and distant firework effects. Audio starts off. No recorded music, stock images, external model downloads or trackers are used.
-- React handles the current chapter and GSAP animates the reveals. Cormorant Garamond, Pinyon Script and DM Sans are bundled from Fontsource.
+- React handles the controls. GSAP ScrollTrigger maps native scroll position onto the sequence in `src/story/`. A pause completes only the active text or print reveal. The sky, flames and sparks use their own clock.
+- The sky, terrain, pine trees, windows, boat and reflections are generated at the current aspect ratio. Local slope and elevation control ridgeline shading. Wave displacement breaks up the reflected landscape.
+- Three.js builds the near lanterns from a displaced paper mesh, rim geometry and a generated fibre texture. Rough PBR surfaces use a procedural HDR panorama, filtered environment lighting and directional shadow mapping.
+- The small lanterns use GPU instancing. A short ray march through the lanterns’ local mist volumes adds scattered light. GPU particles animate embers and accent bursts.
+- Canvas 2D handles the animated typography, paper objects, print stack, confetti and recurring fireworks on every device. It also provides the lanterns until WebGL2 initializes or when the context is unavailable. Reduced motion suppresses continuous movement by default. A screen-reader transcript follows the controls.
+- The 60-second instrumental loops locally with synthesized paper, lake and firework effects. Sound starts off. Cormorant Garamond, Pinyon Script and DM Sans are bundled from Fontsource. The project uses no stock models or remote media.
